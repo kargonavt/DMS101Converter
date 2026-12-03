@@ -1919,7 +1919,7 @@ var
   point: TPoint;
   pXYLine: PLLine;
   pZLine: PIntegers;
-  bStop: Boolean;
+  bIgnoreFWSTSSGeometry: Boolean;
 begin
   Result := False;
   if dmPath = '' then
@@ -2082,7 +2082,11 @@ begin
           if index < 0 then
             Continue;
           objRec := ssObjects.Objects[index] as TObjRec;
-          if (Length(fSPASArray) > 0) and (Length(fSPASArray[0].SPASArray) > 0) then begin
+//          if (Length(fSPASArray) > 0) and (Length(fSPASArray[0].SPASArray) > 0) then begin
+          bIgnoreFWSTSSGeometry := g_IgnoreFWSTSSGeometry and
+              ((sTheir = 'FairwaySystem') or (sTheir = 'TrafficSeparationScheme'));
+          if not bIgnoreFWSTSSGeometry and
+              (Length(fSPASArray) > 0) and (Length(fSPASArray[0].SPASArray) > 0) then begin
             with fSPASArray[0].SPASArray[0] do begin
               geomRCNM := RRNM;
               geomRCID := RRID;
@@ -2232,8 +2236,6 @@ begin
             dm_Add_Object(objRec.code, 50, 2, nil, nil, nil, False);
           end;
           dm_Put_Long(1000, fFRID.RCID);
-          if fFRID.RCID = 424542 then
-            bStop := True;
           if (Length(fATTRArray) > 0) and (Length(fATTRArray[0].arrayOfAttrElem) > 0) then
             if not InsertAttributesInDM(TAttrElemArray(fATTRArray[0].arrayOfAttrElem),
                 atcsPosIds, ssAttributes) then begin

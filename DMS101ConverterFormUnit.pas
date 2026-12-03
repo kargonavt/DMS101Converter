@@ -146,6 +146,7 @@ begin
   g_convertSoundgMP3toP := iniFile.ReadBool('Params', 'ConvertSoundgMP3toP', CONVERT_SOUNDG_MP3_TO_P);
   g_unknownAcronymMarker := iniFile.ReadString('Params', 'UnknownAcronymMarker', '_UNKNOWN');
   g_wrongValueMarker := iniFile.ReadString('Params', 'WrongValueMarker', '_WRONG_VALUE');
+  g_IgnoreFWSTSSGeometry := iniFile.ReadBool('Params', 'IgnoreFWSTSSGeometry', False);
   iniFile.Free;
 
 //  cbxCompositeToCurve.Checked := g_convertCCtoC;
@@ -192,6 +193,7 @@ begin
   iniFile.WriteBool('Params', 'ConvertSoundgMP3toP', g_convertSoundgMP3toP);
   iniFile.WriteString('Params', 'UnknownAcronymMarker', g_unknownAcronymMarker);
   iniFile.WriteString('Params', 'WrongValueMarker', g_wrongValueMarker);
+  iniFile.WriteBool('Params', 'IgnoreFWSTSSGeometry', g_IgnoreFWSTSSGeometry);
   iniFile.Free;
 end;
 

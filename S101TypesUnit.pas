@@ -85,6 +85,7 @@ var
   g_convertSoundgMP3toP: Boolean;
   g_unknownAcronymMarker: string;
   g_wrongValueMarker: string;
+  g_IgnoreFWSTSSGeometry: Boolean;
 
 implementation
 
