@@ -732,9 +732,11 @@ begin
             ATIN := 1;
             if attrTypeFromClassifier = _bool then
               if PLongint(@attrBuffer)^ = 1 then
-                ATVL := 'true'
+//                ATVL := 'true'
+                ATVL := '1'
               else
-                ATVL := 'false'
+//                ATVL := 'false'
+                ATVL := '0'
             else if sOurAcronym = 'lenge' then begin
               iValue := PLongint(@attrBuffer)^;
               for i := 0 to High(attributeItem.lListedValues) do
@@ -1744,9 +1746,11 @@ begin
               i := i + 1;
               Continue;
             end;
-            if AnsiUpperCase(ATVL) = 'TRUE' then
+//            if AnsiUpperCase(ATVL) = 'TRUE' then
+            if (AnsiUpperCase(ATVL) = 'TRUE') or (ATVL = '1') then
               boolValue := True
-            else if AnsiUpperCase(ATVL) = 'FALSE' then
+//            else if AnsiUpperCase(ATVL) = 'FALSE' then
+            else if (AnsiUpperCase(ATVL) = 'FALSE') or (ATVL = '0') then
               boolValue := False
             else begin
               Val(ATVL, intValue, code);

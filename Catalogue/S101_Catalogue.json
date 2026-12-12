@@ -39703,7 +39703,7 @@
           {
             "code": "valueOfSounding",
             "multiplicity": {
-              "lower": 0,
+              "lower": 1,
               "upper": 1
             },
             "sequential": false,
